@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+#MISE description="Publish the ctape crate to crates.io"
+#MISE depends=["check"]
+set -euo pipefail
+
+readonly token_parameter="/config/v2/products/ctape/cli/CARGO_REGISTRY_TOKEN"
+
+token="$(
+  aws ssm get-parameter \
+    --name "$token_parameter" \
+    --with-decryption \
+    --query Parameter.Value \
+    --output text
+)"
+
+if [[ -z "$token" || "$token" == "None" ]]; then
+  printf 'missing crates.io token in %s\n' "$token_parameter" >&2
+  exit 1
+fi
+
+cp ../../../../../README.md README.md
+CARGO_REGISTRY_TOKEN="$token" cargo publish "$@"

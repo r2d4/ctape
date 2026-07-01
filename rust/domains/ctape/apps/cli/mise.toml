@@ -1,0 +1,27 @@
+[tasks."check:fmt"]
+description = "Run Rust format checks for ctape"
+run = "cargo fmt --check"
+
+[tasks."check:deps"]
+description = "Run Rust dependency advisory, ban, and source checks for ctape"
+run = "mise x cargo:cargo-deny@0.19.8 -- cargo-deny check bans advisories sources"
+
+[tasks."check:deps:unused"]
+description = "Run Rust unused dependency checks for ctape"
+run = "mise x cargo:cargo-machete@0.8.0 -- cargo-machete"
+
+[tasks."check:lint"]
+description = "Run Rust Clippy checks for ctape"
+run = "cargo clippy --all-targets --no-deps -- -D warnings"
+
+[tasks.check]
+description = "Run the complete ctape read-only check gate"
+depends = ["check:fmt", "check:deps", "check:deps:unused", "check:lint"]
+
+[tasks.build]
+description = "Build the ctape binary"
+run = "cargo build --release"
+
+[tasks.publish]
+description = "Publish the ctape crate to crates.io"
+file = "mise-tasks/publish"

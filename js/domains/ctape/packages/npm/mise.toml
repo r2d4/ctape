@@ -1,0 +1,12 @@
+[tasks.check]
+description = "Check the ctape npm wrapper"
+run = "node --check bin/ctape.js"
+
+[tasks.build]
+description = "Build the ctape npm package binary"
+run = [
+  "cp ../../../../../README.md README.md",
+  "cargo build --release --manifest-path ../../../../../rust/domains/ctape/apps/cli/Cargo.toml",
+  "cp ../../../../../rust/domains/ctape/apps/cli/target/release/ctape bin/ctape",
+  "chmod 755 bin/ctape",
+]

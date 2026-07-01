@@ -1,0 +1,42 @@
+experimental_monorepo_root = true
+
+[settings]
+experimental = true
+
+[monorepo]
+config_roots = [
+  "rust/domains/*/apps/*",
+  "rust/domains/*/packages/*",
+  "rust/domains/*/internal/*",
+  "js/domains/*/apps/*",
+  "js/domains/*/packages/*",
+  "js/domains/*/internal/*",
+]
+
+[tasks.check]
+description = "Run the complete ctape check gate"
+depends = [
+  "readme:sync",
+  "check:duplicates",
+  "//rust/domains/ctape/apps/cli:check",
+  "//js/domains/ctape/packages/npm:check",
+]
+
+[tasks."readme:sync"]
+description = "Generate package READMEs from the root README"
+run = [
+  "cp README.md rust/domains/ctape/apps/cli/README.md",
+  "cp README.md js/domains/ctape/packages/npm/README.md",
+]
+
+[tasks."check:duplicates"]
+description = "Run copy-paste detection across ctape"
+run = "npx --yes jscpd@4.0.5 --min-lines 8 --min-tokens 60 --reporters console --ignore \"**/target/**,**/Cargo.lock,**/node_modules/**,**/.git/**,**/AGENTS.md,**/CLAUDE.md,js/domains/ctape/packages/npm/README.md,rust/domains/ctape/apps/cli/README.md\" ."
+
+[tasks.build]
+description = "Build ctape"
+depends = [
+  "readme:sync",
+  "//rust/domains/ctape/apps/cli:build",
+  "//js/domains/ctape/packages/npm:build",
+]

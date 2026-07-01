@@ -1,0 +1,78 @@
+[package]
+name = "ctape"
+version = "0.1.0"
+edition = "2024"
+
+[lints.rust]
+unreachable_pub = "deny"
+unsafe_code = "deny"
+warnings = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+cargo = { level = "deny", priority = -1 }
+cargo_common_metadata = "allow"
+case_sensitive_file_extension_comparisons = "allow"
+dbg_macro = "deny"
+debug_assert_with_mut_call = "deny"
+empty_drop = "deny"
+empty_structs_with_brackets = "deny"
+exit = "deny"
+get_unwrap = "deny"
+iter_over_hash_type = "deny"
+missing_errors_doc = "allow"
+multiple_crate_versions = "allow"
+option_if_let_else = "allow"
+print_stderr = "deny"
+print_stdout = "deny"
+rc_buffer = "deny"
+rc_mutex = "deny"
+redundant_pub_crate = "allow"
+redundant_clone = "deny"
+rest_pat_in_fully_bound_structs = "deny"
+too_many_lines = "allow"
+unused_peekable = "deny"
+
+[profile.release]
+strip = "symbols"
+
+[[bin]]
+name = "ctape"
+path = "src/bin/ctape.rs"
+
+[dependencies]
+clap = { version = "4", default-features = false, features = [
+  "derive",
+  "error-context",
+  "help",
+  "std",
+  "usage",
+] }
+crossterm = "0.29.0"
+diffy = { version = "0.5", default-features = false, features = ["std"] }
+ratatui = { version = "0.30.2", default-features = false, features = [
+  "crossterm",
+] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+supports-color = "3"
+syntect = { version = "5", default-features = false, features = ["regex-onig"] }
+tungstenite = { version = "0.28", default-features = false, features = ["handshake"] }
+two-face = { version = "0.5", default-features = false, features = ["syntect-onig"] }
+unicode-width = "0.2"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_Console",
+  "Win32_System_Threading",
+] }
+
+[dev-dependencies]
+pretty_assertions = "1"

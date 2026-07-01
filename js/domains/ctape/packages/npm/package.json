@@ -1,0 +1,19 @@
+{
+  "name": "ctape",
+  "version": "0.1.0",
+  "description": "Live diff tape for Codex agents.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": {
+    "ctape": "bin/ctape.js"
+  },
+  "files": [
+    "bin/ctape.js",
+    "bin/ctape",
+    "bin/ctape.exe",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
